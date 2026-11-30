@@ -1,14 +1,62 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Launch Radar</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Which pre-token protocol is worth farming next, and what to do about it.</p>
+  </div>
+  <div class="meta">
+    <span>Snapshot frozen 2026-11-14</span>
+    <span id="counts">Loading the board&hellip;</span>
+  </div>
+</header>
+
+<section class="model">
+  <h2>How the value is worked out</h2>
+  <p>Every protocol below records no token. Its implied value grows with the square root of its TVL, so size helps but never dominates; the category shifts it (real-world assets 1.20, exchanges 1.15, lending 1.10, derivatives 1.05, liquid staking 0.80, bridges 0.70); the 7-day TVL change is clipped to &minus;50%&#8230;+100% and counts lightly; and age saturates, so a protocol that has run for years with no token stops gaining after a while. Bridges, centralised exchanges, versioned releases and wrapped or staked products of a token that trades are left out entirely: they have nothing left to launch. The board is the model's claim, not a prediction that a token will launch.</p>
+</section>
+
+<section class="controls">
+  <label>Search <input id="q" type="search" placeholder="Protocol name or slug"></label>
+  <label>Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label>Category
+    <select id="category"><option value="">All categories</option></select>
+  </label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <span id="shown" class="shown"></span>
+</section>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr><th>Rank</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Implied value</th><th>Watch</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="empty" class="empty" hidden>No protocol matches these filters.</p>
+</main>
+
+<section id="detail" class="detail" hidden>
+  <h2 id="d-name"></h2>
+  <p id="d-facts" class="facts"></p>
+  <h3>How to farm it</h3>
+  <ol id="d-steps"></ol>
+  <p class="note">Costs and times are estimates for a reader starting now. The snapshot records no token for this protocol; that is the record, not proof it has none.</p>
+</section>
+
+<footer>
+  <p>Snapshot frozen 2026-11-14 &middot; 758 protocols in the snapshot, 200 ranked here &middot; model: radar-2, log-compressed TVL with category, growth and age terms.</p>
+</footer>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
